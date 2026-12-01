@@ -170,3 +170,46 @@ end
   
   
 
+
+
+data Movie:
+  |movie(title :: String, year :: Number, rating :: Number)
+end
+
+fun is-classic(m :: Movie) -> Boolean:
+  doc: "returns true if a movie came out beafore 1980"
+  m.year < 1980
+where:
+  is-classic(movie("casablanca", 1979, 100)) is true
+  is-classic(movie("nasablanca", 1980, 100)) is false
+end
+
+
+data Player:
+  |player(name :: String, score :: Number)
+  
+end
+
+fun beats(p1 :: Player, p2 :: Player) -> Boolean:
+  doc: "returns true if the first player's score is higher than the seconds"
+  p1.score > p2.score
+where:
+  high = player("alex", 90)
+  low = player("sam", 8)
+  tied = player("jack", 90)
+  
+  beats(high, low) is true
+  beats(high, tied) is false
+  beats(low, high) is false
+end
+
+data Phone:
+  |phone(model :: String, battery :: Number, storage :: Number)
+end
+
+fun can-download(p :: Phone, fsize :: Number) -> Boolean:
+  doc: "returns true if the phone's storage plus the file size is at most 128"
+  (p.storage + fsize) <= 128
+  where:
+  can-download(phone("nokia", 30, 30), 40) is true
+end
